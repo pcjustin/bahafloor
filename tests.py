@@ -62,3 +62,10 @@ extract.canonical(recs, cfg)
 assert [r["model"] for r in recs[:3]] == ["ATH-ADX5000"] * 3
 assert [r["model"] for r in recs[3:]] == ["MDR-Z1R", "IER-Z1R", "Z1R"]
 print("prefix restore ok")
+
+import report
+
+assert report.width("耳罩") == 4 and report.width("HD800") == 5
+assert report.pad("耳罩", 6) == "耳罩  "
+assert report.pad("HD800", 3) == "HD800"
+print("report ok")

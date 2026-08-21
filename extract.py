@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Turn scraped floors into one gear record per line, driven by a format config.
+
+Usage: extract.py formats/28366.json posts.jsonl > gear.jsonl
+"""
+import json
+import re
+import sys
+
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+BLOCK = {"div", "p", "li", "tr", "blockquote", "h1", "h2", "h3", "h4", "pre"}
+SEPARATORS = ",，、"
+TRIM = " \t:：*＊●•·【】[]()（）"
+HAS_ALNUM = re.compile(r"[0-9A-Za-z]")
+
+
+def lines(html):
+    """Flatten post HTML into lines, flagging text inside strikethrough tags."""
+    out = [("", False)]
+
+    def walk(node, sold):
+        for c in node.children:
+            if isinstance(c, NavigableString):
+                out[-1] = (out[-1][0] + str(c), out[-1][1] or sold)
+            elif isinstance(c, Tag):
+                if c.name == "br":
+                    out.append(("", False))
+                elif c.name == "img":
+                    continue
+                elif c.name in BLOCK:
+                    if out[-1][0].strip():
+                        out.append(("", False))
+                    walk(c, sold)
+                    out.append(("", False))
+                else:
+                    walk(c, sold or c.name in ("strike", "s", "del"))
+
+    walk(BeautifulSoup(html, "html.parser"), False)
+    return [(t.replace("\xa0", " ").strip(), s) for t, s in out if t.strip()]
+
+
+def load(path):
+    cfg = json.load(open(path, encoding="utf-8"))
+    cfg["_alias"] = {a.strip(TRIM): canon
+                     for canon, aliases in cfg["categories"].items()
+                     for a in aliases}
+    return cfg
+
+
+def split_fields(text, n):
+    """Split a line into n fields; the last field keeps any extra separators."""
+    parts = re.split(f"[{SEPARATORS}]", text, maxsplit=n - 1)
+    if len(parts) < 2:
+        return None
+    parts = [p.strip(TRIM) for p in parts]
+    if not parts[0] or not parts[1]:
+        return None
+    return parts + [""] * (n - len(parts))
+
+
+def records(post, cfg):
+    category = cfg["default_category"]
+    for text, struck in lines(post["html"]):
+        canon = cfg["_alias"].get(text.strip(TRIM))
+        if canon:
+            category = canon
+            continue
+        if not HAS_ALNUM.search(text):
+            continue
+        parts = split_fields(text, len(cfg["fields"]))
+        if not parts:
+            continue
+        rec = {"floor": post["floor"], "userid": post["userid"],
+               "username": post["username"], "category": category}
+        rec.update(zip(cfg["fields"], parts))
+        if struck:
+            rec["struck"] = True
+        yield rec
+
+
+def main(argv):
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    if len(argv) < 2:
+        sys.exit(__doc__)
+    cfg = load(argv[1])
+    src = open(argv[2], encoding="utf-8") if len(argv) > 2 else sys.stdin
+    skip = set(cfg["exclude_floors"])
+    n = 0
+    for raw in src:
+        post = json.loads(raw)
+        if post["floor"] in skip:
+            continue
+        for rec in records(post, cfg):
+            print(json.dumps(rec, ensure_ascii=False))
+            n += 1
+    print(f"{n} records", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

@@ -1,0 +1,12 @@
+{
+  "url": "https://forum.gamer.com.tw/C.php?bsn=60535&snA=28366",
+  "title": "2026 wired headphone and source gear survey",
+  "fields": ["brand", "model"],
+  "categories": {
+    "耳罩": ["耳罩", "耳罩式", "頭戴", "頭戴式"],
+    "耳塞": ["耳塞", "耳塞式", "耳道", "耳道式", "入耳", "入耳式"],
+    "前端": ["前端", "器材", "訊源"]
+  },
+  "default_category": null,
+  "exclude_floors": [1, 332]
+}

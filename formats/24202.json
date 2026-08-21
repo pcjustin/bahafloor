@@ -1,0 +1,16 @@
+{
+  "url": "https://forum.gamer.com.tw/C.php?bsn=60535&snA=24202",
+  "title": "2024 wired over-ear headphone survey",
+  "fields": [
+    "brand",
+    "model",
+    "driver",
+    "impedance"
+  ],
+  "categories": {},
+  "default_category": "耳罩",
+  "exclude_floors": [
+    1,
+    2
+  ]
+}

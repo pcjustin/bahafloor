@@ -76,11 +76,47 @@ sold, so any interpretation is left to a separate step.
 Deleted floors are absent from the output; floor numbers are therefore not
 contiguous.
 
+## Extracting gear
+
+Survey threads change their answer format every year, so the interpretation
+lives in a config file under `formats/`, one per thread, rather than in code.
+
+```
+uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
+```
+
+This emits one record per gear item:
+
+```
+{"floor": 2, "userid": "HaHa7km", "username": "流動廁所",
+ "category": "耳罩", "brand": "FOSTEX", "model": "TH900mkII"}
+```
+
+### Config fields
+
+| Key | Description |
+| --- | --- |
+| `fields` | Column names, in the order the thread asks for them |
+| `categories` | Canonical category name to the heading spellings people use |
+| `default_category` | Category for threads that survey only one kind of gear |
+| `exclude_floors` | Floors that are announcements or discussion, not answers |
+
+`,`, `，` and `、` are all accepted as column separators. A line with more
+separators than `fields` keeps the surplus in the last column, so a model name
+containing a comma survives. A line that yields no separator at all is treated
+as prose and skipped, which is how chit-chat between gear lines is dropped.
+
+Text inside `<strike>` is kept and flagged with `"struck": true` rather than
+discarded, since people strike out gear they have sold and threads sometimes
+strike out superseded rules. What that means is left to the caller.
+
+`category` is `null` when someone listed gear without writing a heading first.
+
 ## Tests
 
 ```
-uv run test_parse.py
+uv run tests.py
 ```
 
 Checks URL parsing and the parsed fields of a known floor against the cached
-first page.
+first page, plus config loading, column splitting and category tracking.

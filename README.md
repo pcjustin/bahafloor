@@ -92,6 +92,22 @@ This emits one record per gear item:
  "category": "耳罩", "brand": "FOSTEX", "model": "TH900mkII"}
 ```
 
+### Adding a thread
+
+1. Copy `formats/TEMPLATE.json` to `formats/<snA>.json`.
+2. Read the first floor of the thread and set `fields` to the columns it asks
+   for, in order.
+3. Scrape the thread, then list the headings people actually wrote and fold
+   the spellings you see into `categories`:
+
+   ```
+   uv run extract.py formats/<snA>.json posts.jsonl 2>/dev/null \
+     | python3 -c "import json,sys,collections; print(collections.Counter(json.loads(l)['category'] for l in sys.stdin))"
+   ```
+
+   A large `null` count means a heading spelling is still missing.
+4. Add the opening post and any closing announcement to `exclude_floors`.
+
 ### Config fields
 
 | Key | Description |

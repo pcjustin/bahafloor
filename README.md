@@ -173,8 +173,43 @@ $ uv run extract.py formats/28366.json posts.jsonl --headings
 }
 ```
 
-左邊是你要的正式名稱，右邊列出要併進來的寫法。找出漏網之魚的方法是把品牌榜
-拉長，人眼掃一遍：
+左邊是你要的正式名稱，右邊列出要併進來的寫法。
+
+不用自己從幾百個品牌裡大海撈針，加 `--brands` 會把「拼法很像、但還沒合併」
+的組合挑出來，並附上各自的型號當判斷依據：
+
+```
+$ uv run extract.py formats/28366.json posts.jsonl --brands
+AKG  例如 K812 斯產, K240 Monitor 奧產
+    <- KG (2)  例如 Dynalo mkii, CFA-electrostatic
+Technics  例如 SL-1200MK7, EAH-TZ700
+    <- Rose technics (3)  例如 RZ-550, QT9MK2S
+Sennheiser  例如 HD800, HD600
+    <- Senheisser (3)  例如 HD650, HD600
+```
+
+**型號才是判斷依據，不是品牌拼法。** 上面三組裡只有第三組該合併：
+
+* `KG` 的型號是 `Dynalo mkii`、`CFA-electrostatic` —— 那是 DIY 擴大機線路，
+  跟 AKG 無關。
+* `Rose technics` 的型號是 `RZ-550`，跟松下 `Technics` 的 `SL-1200MK7` 是完
+  全不同的產品線。
+* `Senheisser` 的型號是 `HD650`、`HD600`，跟 Sennheiser 一模一樣，確定是拼
+  錯。
+
+型號看不出來的（例如只有一筆、型號也陌生），拿型號去搜尋一下就知道是哪家。
+
+指令最後會印出可以直接貼進設定檔的 JSON，**刪掉你判斷為誤判的那幾行**再貼：
+
+```
+  "brand_aliases": {
+    "AKG": ["KG"],
+    "Sennheiser": ["Senheisser"]
+  }
+```
+
+每補一輪就重跑一次，直到剩下的提議全是誤判為止。想再確認一次，把品牌榜拉長
+用人眼掃：
 
 ```
 uv run report.py gear.jsonl 60

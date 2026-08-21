@@ -4,6 +4,7 @@
 Usage: extract.py formats/28366.json posts.jsonl > gear.jsonl
 """
 import collections
+import difflib
 import json
 import re
 import sys
@@ -169,23 +170,57 @@ def headings(posts, cfg):
     return found
 
 
+def brand_candidates(records, rare=4, common=5, ratio=0.8):
+    """Rare brand spellings that closely resemble a common one.
+
+    This is the input to `brand_aliases`, not a substitute for it: near
+    matches are often distinct brands, so every row needs a human decision.
+    """
+    counts = collections.Counter(rec["brand"] for rec in records)
+    models = collections.defaultdict(list)
+    for rec in records:
+        models[rec["brand"]].append(rec.get("model", ""))
+    head = {fold(b): b for b, n in counts.items() if n >= common}
+    proposals = collections.defaultdict(list)
+    for brand, n in counts.items():
+        if n > rare:
+            continue
+        hit = difflib.get_close_matches(fold(brand), head, n=1, cutoff=ratio)
+        if hit and fold(brand) != hit[0]:
+            proposals[head[hit[0]]].append((brand, n, models[brand][:2]))
+    return {k: sorted(v) for k, v in sorted(proposals.items())}, models
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    flags = {a for a in argv if a.startswith("--")}
+    argv = [a for a in argv if not a.startswith("--")]
     if len(argv) < 2:
         sys.exit(__doc__)
-    argv = [a for a in argv if a != "--headings"] if "--headings" in argv else argv
-    only_headings = len(argv) != len(sys.argv)
     cfg = load(argv[1])
     src = open(argv[2], encoding="utf-8") if len(argv) > 2 else sys.stdin
     skip = set(cfg["exclude_floors"])
     posts = [json.loads(raw) for raw in src]
     posts = [p for p in posts if p["floor"] not in skip]
-    if only_headings:
+    if "--headings" in flags:
         for text, n in headings(posts, cfg).most_common(40):
             print(f"{n:>4}  {text}")
         return
-    out = [rec for post in posts for rec in records(post, cfg)]
-    for rec in canonical(out, cfg):
+    out = canonical([rec for post in posts for rec in records(post, cfg)], cfg)
+    if "--brands" in flags:
+        proposals, models = brand_candidates(out)
+        for canon, similar in proposals.items():
+            print(f"{canon}  例如 {', '.join(models[canon][:2])}")
+            for brand, n, sample in similar:
+                print(f"    <- {brand} ({n})  例如 {', '.join(sample)}")
+        print("\n  \"brand_aliases\": {")
+        rows = [f'    {json.dumps(c, ensure_ascii=False)}: '
+                f'{json.dumps([b for b, _, _ in v], ensure_ascii=False)}'
+                for c, v in proposals.items()]
+        print(",\n".join(rows))
+        print("  }")
+        return
+    for rec in out:
         print(json.dumps(rec, ensure_ascii=False))
     counts = collections.Counter(rec["category"] for rec in out)
     summary = "  ".join(f"{k or 'null'} {v}" for k, v in counts.most_common())

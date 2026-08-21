@@ -75,3 +75,11 @@ assert extract.split_fields("Fiio ka13", 2, spaces=True) == ["Fiio", "ka13"]
 assert extract.split_fields("系統基本滿意 不改了", 2, spaces=True) is None
 assert extract.split_fields("final,VR1000 for ASMR", 2, spaces=True) == ["final", "VR1000 for ASMR"]
 print("space separator ok")
+
+recs = [{"brand": "Sennheiser", "model": f"HD{i}"} for i in range(6)] + \
+       [{"brand": "Senheisser", "model": "HD600"}, {"brand": "Grado", "model": "SR325"}]
+proposals, models = extract.brand_candidates(recs)
+assert list(proposals) == ["Sennheiser"]
+assert proposals["Sennheiser"] == [("Senheisser", 1, ["HD600"])]
+assert models["Grado"] == ["SR325"]
+print("brand candidates ok")

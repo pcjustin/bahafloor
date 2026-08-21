@@ -32,117 +32,169 @@
     332
   ],
   "brand_aliases": {
+    "Acoustune": [
+      "Accoustune"
+    ],
+    "Astell&Kern": [
+      "AK",
+      "Astelln&Kern"
+    ],
     "Audio-Technica": [
-      "鐵三角",
-      "audiotechica"
+      "Audio-Technics",
+      "Audio-technical",
+      "Audio-thechnica",
+      "audiotechica",
+      "鐵三角"
     ],
-    "MOONDROP": [
-      "水月雨"
+    "Austrian Audio": [
+      "Austria Audio",
+      "Austrian"
     ],
-    "Chord Electronics": [
-      "Chord"
-    ],
-    "TAGO STUDIO": [
-      "TAGO"
-    ],
-    "Meze Audio": [
-      "Meze"
-    ],
-    "iFi Audio": [
-      "ifi"
+    "Beyerdynamic": [
+      "Beyerdymanic"
     ],
     "Campfire Audio": [
       "CAMPFIRE"
     ],
-    "Denafrips": [
-      "Denafrip"
-    ],
-    "Westone Audio": [
-      "Westone",
-      "Weston"
-    ],
-    "Ultimate Ears": [
-      "Ultimate Ear"
-    ],
-    "Austrian Audio": [
-      "Austrian"
-    ],
-    "Ferrum Audio": [
-      "Ferrum"
-    ],
-    "Holo Audio": [
-      "HOLO"
-    ],
-    "Noble Audio": [
-      "noble"
-    ],
-    "See Audio": [
-      "seeaudio Audio"
-    ],
-    "STAX": [
-      "STAX Audio"
-    ],
-    "iBasso": [
-      "iBasso Audio"
+    "Chord Electronics": [
+      "Chord"
     ],
     "DITA": [
       "DITA Audio"
     ],
-    "SIMGOT": [
-      "SIMGOT興戈",
-      "興戈"
+    "DUNU": [
+      "達音科"
     ],
-    "TOPPING": [
-      "TOPPING拓品",
-      "拓品"
+    "Denafrips": [
+      "Denafrip"
     ],
     "Denon": [
       "DENONl"
+    ],
+    "Ferrum Audio": [
+      "Ferrum"
+    ],
+    "Fiio": [
+      "飛傲"
+    ],
+    "Final": [
+      "Fianl"
+    ],
+    "Fitear": [
+      "Fitears"
+    ],
+    "Grado": [
+      "Gardo"
+    ],
+    "HiBy": [
+      "海貝"
+    ],
+    "Holo Audio": [
+      "HOLO"
     ],
     "JVC": [
       "JVC (victor",
       "Victor"
     ],
-    "Fiio": [
-      "飛傲"
+    "Letshuoer": [
+      "Letshouer",
+      "SHUOER",
+      "shuorer鑠耳",
+      "鑠耳"
     ],
-    "DUNU": [
-      "達音科"
+    "Luxury & Precision": [
+      "樂彼"
+    ],
+    "MOONDROP": [
+      "Moondorp",
+      "水月雨"
+    ],
+    "Meze Audio": [
+      "Meze"
+    ],
+    "NICEHCK": [
+      "nicehck原道"
+    ],
+    "Noble Audio": [
+      "noble"
+    ],
+    "Philips": [
+      "Philip"
+    ],
+    "RME": [
+      "RME Audio"
+    ],
+    "SIMGOT": [
+      "SIMGOT興戈",
+      "興戈"
+    ],
+    "STAX": [
+      "STAX Audio"
+    ],
+    "See Audio": [
+      "seeaudio Audio"
+    ],
+    "Sennheiser": [
+      "Senheisser",
+      "Sennheisser",
+      "Sennhesier",
+      "Sennhiser"
+    ],
+    "Shanling": [
+      "山靈"
+    ],
+    "Soekris": [
+      "Seokris"
+    ],
+    "TAGO STUDIO": [
+      "TAGO",
+      "Tago audio"
+    ],
+    "TANGZU": [
+      "唐族"
+    ],
+    "TOPPING": [
+      "TOPPING拓品",
+      "拓品"
+    ],
+    "Tanchjim": [
+      "Tanchgim",
+      "天使吉米"
+    ],
+    "Ultimate Ears": [
+      "Ultimate Ear"
+    ],
+    "Verum Audio": [
+      "VERUM"
+    ],
+    "Violectric": [
+      "Violetric"
+    ],
+    "Westone Audio": [
+      "Westone",
+      "Weston"
     ],
     "Xenns": [
       "弦仕",
       "XENNS弦仕"
     ],
-    "Shanling": [
-      "山靈"
+    "YAMAHA": [
+      "前端 YAMAHA"
     ],
-    "HiBy": [
-      "海貝"
+    "iBasso": [
+      "iBasso Audio"
     ],
-    "Luxury & Precision": [
-      "樂彼"
-    ],
-    "SHUOER": [
-      "鑠耳",
-      "shuorer鑠耳"
-    ],
-    "Tanchjim": [
-      "天使吉米"
-    ],
-    "NICEHCK": [
-      "nicehck原道"
-    ],
-    "TANGZU": [
-      "唐族"
-    ],
-    "音茶樂": [
-      "音茶楽"
+    "iFi Audio": [
+      "ifi"
     ],
     "精音工作室": [
       "精音"
     ],
     "谷津": [
       "dat谷津"
+    ],
+    "音茶樂": [
+      "音茶楽"
     ]
   }
 }

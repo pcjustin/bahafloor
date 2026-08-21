@@ -64,23 +64,34 @@ def load(path):
     return cfg
 
 
+def pick(counters):
+    return {k: c.most_common(1)[0][0] for k, c in counters.items()}
+
+
 def canonical(records, cfg):
     """Pick one display spelling per folded key, preferring the most common."""
-    surface = collections.defaultdict(collections.Counter)
+    brands = collections.defaultdict(collections.Counter)
     for rec in records:
-        surface[("brand", fold(rec["brand"]))][rec["brand"]] += 1
-        if "model" in rec:
-            surface[("model", fold(rec["brand"]), fold(rec["model"]))][rec["model"]] += 1
-    best = {k: c.most_common(1)[0][0] for k, c in surface.items()}
+        brands[fold(rec["brand"])][rec["brand"]] += 1
+    best = pick(brands)
     for rec in records:
         raw = rec["brand"]
         key = fold(raw)
-        rec["brand"] = cfg["_brand"].get(key) or best[("brand", key)]
+        rec["brand"] = cfg["_brand"].get(key) or best[key]
         if raw != rec["brand"]:
             rec["brand_raw"] = raw
+
+    # models are grouped under the canonical brand, so a brand typo does not
+    # split its models into a group of their own
+    models = collections.defaultdict(collections.Counter)
+    for rec in records:
+        if "model" in rec:
+            models[(rec["brand"], fold(rec["model"]))][rec["model"]] += 1
+    best = pick(models)
+    for rec in records:
         if "model" in rec:
             raw = rec["model"]
-            rec["model"] = best[("model", key, fold(raw))]
+            rec["model"] = best[(rec["brand"], fold(raw))]
             if raw != rec["model"]:
                 rec["model_raw"] = raw
     return records

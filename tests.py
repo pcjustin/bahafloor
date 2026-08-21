@@ -45,3 +45,10 @@ assert [r["model"] for r in recs] == ["MDR-Z1R"] * 3 + ["Kadenz"]
 assert recs[0]["brand_raw"] == "SONY" and recs[1]["model_raw"] == "MDR Z1R"
 assert "brand_raw" not in recs[2]
 print("canonical ok")
+
+recs = [{"brand": "Sennheiser", "model": "HD800"}] * 3 + [{"brand": "Senheisser", "model": "hd800"}]
+recs = [dict(r) for r in recs]
+extract.canonical(recs, extract.load("formats/28366.json"))
+assert {r["brand"] for r in recs} == {"Sennheiser"}
+assert {r["model"] for r in recs} == {"HD800"}, {r["model"] for r in recs}
+print("brand typo does not split models ok")

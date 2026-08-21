@@ -6,6 +6,16 @@
 人一樓列出自己的器材。但抓取本身不綁定特定討論串，任何巴哈的文都能抓。內文
 以原始 HTML 存放，所以普查格式年年改也不用動程式。
 
+分成三個步驟，每一步的產出都是 JSONL，可以單獨檢查：
+
+```
+parse.py    網址          ->  posts.jsonl   每樓一筆，內文是原始 HTML
+extract.py  設定檔        ->  gear.jsonl    每件器材一筆，已正規化
+report.py   gear.jsonl    ->  純文字排行榜
+```
+
+換一串討論串只需要新增一個設定檔，程式不用動。
+
 ## 安裝
 
 先裝 [uv](https://docs.astral.sh/uv/)。
@@ -169,7 +179,22 @@ python3 -c "import json,collections; print(collections.Counter(json.loads(l)['br
 `ifi`、`Violectric` 裡面有 `TRI`、`Rose technics` 裡面有 `Technics`，全都是
 不同品牌。
 
-### 步驟五：排除不是答案的樓
+### 步驟五：還原被省略的型號前綴
+
+很多人打型號會省掉品牌前綴，寫 `ADX5000` 而不是 `ATH-ADX5000`。把該品牌的
+常見前綴列進 `model_prefixes`，程式會自動還原：
+
+```json
+"model_prefixes": {
+  "Audio-Technica": ["ATH"],
+  "Sony": ["MDR", "NW", "IER", "XBA"]
+}
+```
+
+找出需要補哪些前綴的方法，是看同一個品牌下有沒有一長一短、尾巴相同的型號。
+細節和安全機制見下面的〈品牌與型號正規化〉。
+
+### 步驟六：排除不是答案的樓
 
 第一樓（規則說明）一定要排除。另外常見的還有：
 

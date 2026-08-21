@@ -191,5 +191,22 @@
     "音茶樂": [
       "音茶楽"
     ]
+  },
+  "model_prefixes": {
+    "Audio-Technica": [
+      "ATH"
+    ],
+    "Sony": [
+      "MDR",
+      "NW",
+      "IER",
+      "XBA"
+    ],
+    "JVC": [
+      "HA"
+    ],
+    "Feverfew": [
+      "魔鹿"
+    ]
   }
 }

@@ -34,5 +34,10 @@
     "MOONDROP": [
       "水月雨"
     ]
+  },
+  "model_prefixes": {
+    "Audio-Technica": [
+      "ATH"
+    ]
   }
 }

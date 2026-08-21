@@ -52,3 +52,13 @@ extract.canonical(recs, extract.load("formats/28366.json"))
 assert {r["brand"] for r in recs} == {"Sennheiser"}
 assert {r["model"] for r in recs} == {"HD800"}, {r["model"] for r in recs}
 print("brand typo does not split models ok")
+
+cfg = extract.load("formats/28366.json")
+recs = [{"brand": "Audio-Technica", "model": "ATH-ADX5000"}] * 2 + \
+       [{"brand": "Audio-Technica", "model": "ADX5000"}] + \
+       [{"brand": "Sony", "model": "MDR-Z1R"}, {"brand": "Sony", "model": "IER-Z1R"},
+        {"brand": "Sony", "model": "Z1R"}]
+extract.canonical(recs, cfg)
+assert [r["model"] for r in recs[:3]] == ["ATH-ADX5000"] * 3
+assert [r["model"] for r in recs[3:]] == ["MDR-Z1R", "IER-Z1R", "Z1R"]
+print("prefix restore ok")

@@ -68,6 +68,22 @@ def pick(counters):
     return {k: c.most_common(1)[0][0] for k, c in counters.items()}
 
 
+def restore_prefixes(models, cfg):
+    """Map a model written without its brand prefix onto the prefixed spelling.
+
+    Only unambiguous cases are mapped: Sony sells both MDR-Z1R and IER-Z1R, so
+    a bare "Z1R" is left alone rather than folded into either.
+    """
+    remap = {}
+    for brand, prefixes in cfg.get("model_prefixes", {}).items():
+        keys = {k for b, k in models if b == brand}
+        for key in keys:
+            hit = [fold(p) + key for p in prefixes if fold(p) + key in keys]
+            if len(hit) == 1:
+                remap[(brand, key)] = hit[0]
+    return remap
+
+
 def canonical(records, cfg):
     """Pick one display spelling per folded key, preferring the most common."""
     brands = collections.defaultdict(collections.Counter)
@@ -87,11 +103,16 @@ def canonical(records, cfg):
     for rec in records:
         if "model" in rec:
             models[(rec["brand"], fold(rec["model"]))][rec["model"]] += 1
-    best = pick(models)
+    remap = restore_prefixes(models, cfg)
+    merged = collections.defaultdict(collections.Counter)
+    for key, counter in models.items():
+        merged[(key[0], remap.get(key, key[1]))].update(counter)
+    best = pick(merged)
     for rec in records:
         if "model" in rec:
             raw = rec["model"]
-            rec["model"] = best[(rec["brand"], fold(raw))]
+            key = (rec["brand"], fold(raw))
+            rec["model"] = best[(rec["brand"], remap.get(key, key[1]))]
             if raw != rec["model"]:
                 rec["model_raw"] = raw
     return records

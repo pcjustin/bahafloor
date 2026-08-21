@@ -192,6 +192,7 @@ python3 -c "import json,collections; print(collections.Counter(json.loads(l)['br
 | `categories` | 正規分類名稱 → 大家實際寫的各種標題 |
 | `default_category` | 只普查單一種器材時使用；有 `categories` 時填 `null` |
 | `brand_aliases` | 正式品牌名稱 → 要併進來的其他寫法 |
+| `model_prefixes` | 品牌 → 型號常見前綴，用來還原被省略的前綴 |
 | `exclude_floors` | 不是答案的樓層，例如規則說明和收尾公告 |
 
 ### 解析規則
@@ -219,6 +220,19 @@ python3 -c "import json,collections; print(collections.Counter(json.loads(l)['br
 
 被改寫過的筆數會保留原始值在 `brand_raw` 和 `model_raw`，沒被改寫的就沒有這
 兩個欄位，方便回頭追。
+
+很多人打型號會省略品牌前綴，寫 `ADX5000` 而不是 `ATH-ADX5000`。把前綴列在
+`model_prefixes` 就能還原：
+
+```json
+"model_prefixes": {
+  "Audio-Technica": ["ATH"],
+  "Sony": ["MDR", "NW", "IER", "XBA"]
+}
+```
+
+只有**唯一解**才會還原。Sony 同時有 `MDR-Z1R` 和 `IER-Z1R`，所以有人只寫
+`Z1R` 時程式不猜，維持原樣。
 
 機械性收斂處理不了的（`水月雨` 和 `MOONDROP`、`Chord` 和 `Chord
 Electronics`）靠設定檔的 `brand_aliases`。以 2026 那串為例，692 個原始品牌字

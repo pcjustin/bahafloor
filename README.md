@@ -94,6 +94,16 @@ uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
  "category": "耳罩", "brand": "FOSTEX", "model": "TH900mkII"}
 ```
 
+### 診斷模式
+
+調設定檔時用的三個工具，都不會產生 `gear.jsonl`，只印診斷結果：
+
+| 指令 | 用途 | 對應步驟 |
+| --- | --- | --- |
+| `extract.py <設定檔> posts.jsonl` | stderr 印出筆數和分類分布，`null` 偏高代表分類還沒收乾淨 | 步驟三 |
+| `extract.py <設定檔> posts.jsonl --headings` | 列出被略過的短行，從中挑出漏掉的分類標題 | 步驟三 |
+| `extract.py <設定檔> posts.jsonl --brands` | 列出拼法相近但尚未合併的品牌，附型號供判斷，並印出可貼上的 JSON | 步驟四 |
+
 ## 新增一串討論串
 
 `formats/TEMPLATE.json` 是範本，裡面填的不是空值，而是歷年最常見的寫法，通

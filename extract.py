@@ -216,7 +216,7 @@ def brand_candidates(records, rare=4, common=5, ratio=0.8):
     return {k: sorted(v) for k, v in sorted(proposals.items())}, models
 
 
-def prefix_candidates(records, max_len=4):
+def prefix_candidates(records, max_len=8):
     """Prefixes that some people omit, found by pairing long and short models.
 
     A model key that is another key's tail, under the same brand, means one

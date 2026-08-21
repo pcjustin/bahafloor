@@ -28,34 +28,82 @@
   },
   "default_category": null,
   "exclude_floors": [
-    1, 286
+    1,
+    286
   ],
   "brand_aliases": {
     "MOONDROP": [
+      "MoonDrop水月雨",
       "水月雨"
     ],
-    "Acoustune": ["accustune"],                                                       
-    "Grado": ["Gardo"],                                                               
-    "JVC": ["Victor", "JVC(Victor"],                                                  
-    "MOONDROP": ["MoonDrop水月雨", "水月雨"],                                                  
-    "Meze Audio": ["Meze"],
-    "Nicehck": ["Nicehek"],                                                           
-    "Philips": ["Phillips", "Phlips"],                                                
-    "qdc": ["qdc × Fitear"],                                                          
-    "Sennheiser": ["Sennheiser X Drop", "Sennhesier", "sennhiser", "耳罩:SENNHEISER"],
-    "Thieaudio": ["Theiaudio"],                                                       
-    "Xenns": ["Xenns弦仕"]                                                            
+    "Acoustune": [
+      "accustune"
+    ],
+    "Grado": [
+      "Gardo"
+    ],
+    "JVC": [
+      "Victor",
+      "JVC(Victor"
+    ],
+    "Meze Audio": [
+      "Meze"
+    ],
+    "Nicehck": [
+      "Nicehek"
+    ],
+    "Philips": [
+      "Phillips",
+      "Phlips"
+    ],
+    "qdc": [
+      "qdc × Fitear"
+    ],
+    "Sennheiser": [
+      "Sennheiser X Drop",
+      "Sennhesier",
+      "sennhiser",
+      "耳罩:SENNHEISER"
+    ],
+    "Thieaudio": [
+      "Theiaudio"
+    ],
+    "Xenns": [
+      "Xenns弦仕"
+    ]
   },
-  "model_prefixes": {                
-    "Audio-Technica": ["ATH", "ATM"],
-    "Denon": ["AH"],                 
-    "Grado": ["SR"],                 
-    "JVC": ["HA"],                   
-    "MOONDROP": ["光"],              
-    "STAX": ["SR"],                  
-    "Sony": ["MDR"],                 
-    "Ultimate Ears": ["UE"],         
-    "iKKO": ["GEMS"]                 
+  "model_prefixes": {
+    "Audio-Technica": [
+      "ATH",
+      "ATM"
+    ],
+    "Denon": [
+      "AH"
+    ],
+    "Grado": [
+      "SR"
+    ],
+    "JVC": [
+      "HA"
+    ],
+    "MOONDROP": [
+      "光"
+    ],
+    "Philips": [
+      "Fidelio"
+    ],
+    "STAX": [
+      "SR"
+    ],
+    "Sony": [
+      "MDR"
+    ],
+    "Ultimate Ears": [
+      "UE"
+    ],
+    "iKKO": [
+      "GEMS"
+    ]
   },
   "space_separator": true
 }

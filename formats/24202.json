@@ -58,6 +58,9 @@
     ],
     "Shure": [
       "SRH"
+    ],
+    "Philips": [
+      "Fidelio"
     ]
   },
   "space_separator": false

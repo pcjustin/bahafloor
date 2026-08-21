@@ -211,9 +211,39 @@
     ]
   },
   "model_prefixes": {
+    "Astell&Kern": [
+      "A&futura"
+    ],
     "Audio-Technica": [
       "ATH",
       "AT"
+    ],
+    "Denon": [
+      "AH"
+    ],
+    "Feverfew": [
+      "魔鹿"
+    ],
+    "Fitear": [
+      "MH"
+    ],
+    "Focal": [
+      "Utopia"
+    ],
+    "Fostex": [
+      "HP"
+    ],
+    "Grado": [
+      "SR"
+    ],
+    "JVC": [
+      "HA"
+    ],
+    "Philips": [
+      "Fidelio"
+    ],
+    "STAX": [
+      "SR"
     ],
     "Sony": [
       "MDR",
@@ -222,29 +252,14 @@
       "IER",
       "XBA"
     ],
-    "JVC": [
-      "HA"
-    ],
-    "Denon": [
-      "AH"
-    ],
-    "Fitear": [
-      "MH"
-    ],
-    "Fostex": [
-      "HP"
-    ],
-    "Grado": [
-      "SR"
-    ],
-    "STAX": [
-      "SR"
+    "Tanchjim": [
+      "Tanchjim"
     ],
     "Violectric": [
       "DHA"
     ],
-    "Feverfew": [
-      "魔鹿"
+    "Wiim": [
+      "WiiM"
     ]
   },
   "space_separator": true

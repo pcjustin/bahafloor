@@ -1,138 +1,194 @@
 # bahafloor
 
-Scrape a Bahamut (forum.gamer.com.tw) thread and store every floor as JSONL,
-one JSON object per line.
+把巴哈姆特（forum.gamer.com.tw）討論串的每一樓抓下來存成 JSONL，一樓一行。
 
-Written for the annual wired headphone and source gear survey threads on the
-audio board, where each participant replies with their gear list on their own
-floor, but the scraper itself is thread agnostic. Post bodies are stored as
-raw HTML, so a survey that changes its answer format from year to year needs
-no change here.
+原本是為了影音視聽板每年的有線耳機／前端普查文寫的 —— 參加者各自回文，一
+人一樓列出自己的器材。但抓取本身不綁定特定討論串，任何巴哈的文都能抓。內文
+以原始 HTML 存放，所以普查格式年年改也不用動程式。
 
-## Setup
+## 安裝
 
-Install [uv](https://docs.astral.sh/uv/), a Python package manager that also
-manages the Python interpreter itself.
+先裝 [uv](https://docs.astral.sh/uv/)。
 
-macOS and Linux:
+macOS 和 Linux：
 
 ```
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Windows (PowerShell):
+Windows（PowerShell）：
 
 ```
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Then, from this directory, create the environment and install the one
-dependency:
+然後在這個目錄下建立環境、安裝唯一的相依套件：
 
 ```
 uv venv
 uv pip install beautifulsoup4
 ```
 
-`uv venv` creates a `.venv` directory here, downloading a suitable Python if
-the machine does not have one. `uv run` below picks it up automatically, so
-there is nothing to activate.
+`uv venv` 會在這裡建一個 `.venv` 目錄，機器上沒有合適的 Python 的話它會自己
+下載一份。下面的 `uv run` 會自動找到它，不需要 activate。
 
-## Usage
+## 抓取
 
 ```
 uv run parse.py "https://forum.gamer.com.tw/C.php?bsn=60535&snA=28366" > posts.jsonl
 ```
 
-Works the same on Windows, macOS and Linux. On Windows use PowerShell rather
-than `cmd.exe`, because `cmd.exe` redirection mangles UTF-8 output.
+Windows、macOS、Linux 指令完全相同。Windows 請用 PowerShell 而不是
+`cmd.exe`，`cmd.exe` 的重導向會把 UTF-8 輸出弄壞。
 
-The URL only needs the `bsn` and `snA` query parameters; a `page` parameter is
-ignored because every page of the thread is fetched. Omitting the argument
-falls back to the 2026 survey thread.
+**網址一定要加引號**，否則 shell 會在 `&` 把指令切斷。
 
-Progress goes to stderr, data goes to stdout, so redirecting stdout gives a
-clean JSONL file.
+網址只需要帶 `bsn` 和 `snA` 兩個參數；帶 `page` 也沒關係，程式一律從第一頁
+抓到最後一頁。不給參數的話會用 2026 年那串當預設。
 
-## Caching
+進度訊息走 stderr，資料走 stdout，所以 `> posts.jsonl` 拿到的是乾淨的 JSONL。
 
-Raw HTML is written to `cache/{bsn}_{snA}_p{page}.html` and reused on later
-runs, so re-running does not hit the server again. Delete a cached file to
-refetch that page. New pages are fetched one second apart.
+### 快取
 
-## Output
+原始 HTML 會存成 `cache/{bsn}_{snA}_p{page}.html` 並在之後的執行中重複使用，
+所以重跑不會再打站上。要重抓某一頁就把對應的快取檔刪掉。新抓的頁面之間會間
+隔一秒。
 
-| Field | Description |
+### 輸出欄位
+
+| 欄位 | 說明 |
 | --- | --- |
-| `floor` | Floor number within the thread |
-| `username` | Display name |
-| `userid` | Bahamut account id |
-| `html` | Inner HTML of the post body, stored verbatim |
+| `floor` | 樓層 |
+| `username` | 顯示名稱 |
+| `userid` | 巴哈帳號 |
+| `html` | 該樓內文的原始 HTML |
 
-`html` is deliberately left unparsed. Survey posts are hand written and carry
-meaning in the markup itself, for example `<strike>` around gear that has been
-sold, so any interpretation is left to a separate step.
+`html` 刻意不解析。普查是人手寫的，排版本身就帶訊息 —— 例如賣掉的器材會用
+`<strike>` 劃掉 —— 所以怎麼解讀交給下一個步驟。
 
-Deleted floors are absent from the output; floor numbers are therefore not
-contiguous.
+被刪除的樓不會出現在輸出裡，樓層編號因此不連續。
 
-## Extracting gear
+## 解析器材
 
-Survey threads change their answer format every year, so the interpretation
-lives in a config file under `formats/`, one per thread, rather than in code.
+普查格式每年都在改，所以「怎麼解讀」寫在 `formats/` 底下的設定檔裡，一串一
+個，而不是寫死在程式裡。
 
 ```
 uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
 ```
 
-This emits one record per gear item:
+每一件器材輸出一筆：
 
 ```
 {"floor": 2, "userid": "HaHa7km", "username": "流動廁所",
  "category": "耳罩", "brand": "FOSTEX", "model": "TH900mkII"}
 ```
 
-### Adding a thread
+## 新增一串討論串
 
-1. Copy `formats/TEMPLATE.json` to `formats/<snA>.json`.
-2. Read the first floor of the thread and set `fields` to the columns it asks
-   for, in order.
-3. Scrape the thread, then list the headings people actually wrote and fold
-   the spellings you see into `categories`:
+`formats/TEMPLATE.json` 是範本，裡面填的不是空值，而是歷年最常見的寫法，通
+常直接拿去跑就有七八成正確，再依實際情況增刪即可。
 
-   ```
-   uv run extract.py formats/<snA>.json posts.jsonl 2>/dev/null \
-     | python3 -c "import json,sys,collections; print(collections.Counter(json.loads(l)['category'] for l in sys.stdin))"
-   ```
+### 步驟一：複製範本
 
-   A large `null` count means a heading spelling is still missing.
-4. Add the opening post and any closing announcement to `exclude_floors`.
+```
+cp formats/TEMPLATE.json formats/28366.json
+```
 
-### Config fields
+檔名用該串的 `snA`，之後才知道哪個設定檔對應哪串。
 
-| Key | Description |
+### 步驟二：抓下來並讀第一樓
+
+```
+uv run parse.py "https://forum.gamer.com.tw/C.php?bsn=60535&snA=28366" > posts.jsonl
+```
+
+第一樓通常就寫著這屆的填寫格式和範例。把裡面要求的欄位依序填進 `fields`。
+
+例如原PO 要求 `品牌,型號`：
+
+```json
+"fields": ["brand", "model"]
+```
+
+要求 `___(品牌)___, ___(完整型號)___, ___(單體類型)___, ___(歐姆)___`：
+
+```json
+"fields": ["brand", "model", "driver", "impedance"]
+```
+
+欄位名稱自己取，會原樣變成輸出 JSON 的 key。
+
+### 步驟三：對照分類標題
+
+`categories` 是「你要的正規名稱」對應到「大家實際會亂寫的各種寫法」。跑一次
+看分類分布：
+
+```
+uv run extract.py formats/28366.json posts.jsonl 2>/dev/null \
+  | python3 -c "import json,sys,collections; print(collections.Counter(json.loads(l)['category'] for l in sys.stdin))"
+```
+
+輸出會像這樣：
+
+```
+Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
+```
+
+`None` 太多就代表還有標題寫法沒收進 `categories`。把缺的補進去再跑一次，直
+到 `None` 降到你能接受的程度。上面這串剩下的 49 筆來自兩個根本沒寫分類標題
+的人，補不了，只能留著。
+
+如果這串只普查一種器材（例如 2024 年只查耳罩），就不需要 `categories`，改成：
+
+```json
+"categories": {},
+"default_category": "耳罩"
+```
+
+### 步驟四：排除不是答案的樓
+
+第一樓（規則說明）一定要排除。另外常見的還有：
+
+* 原PO 最後的收尾公告
+* 討論規則、提案改格式的樓
+
+```json
+"exclude_floors": [1, 332]
+```
+
+漏掉的話這些樓的內容會被當成器材混進統計。
+
+### 設定檔各欄位
+
+| 鍵 | 說明 |
 | --- | --- |
-| `fields` | Column names, in the order the thread asks for them |
-| `categories` | Canonical category name to the heading spellings people use |
-| `default_category` | Category for threads that survey only one kind of gear |
-| `exclude_floors` | Floors that are announcements or discussion, not answers |
+| `url` | 該串網址，純粹備忘用，程式不會讀 |
+| `title` | 該串的簡短描述，備忘用 |
+| `fields` | 欄位名稱，依原PO 要求的順序排列 |
+| `categories` | 正規分類名稱 → 大家實際寫的各種標題 |
+| `default_category` | 只普查單一種器材時使用；有 `categories` 時填 `null` |
+| `exclude_floors` | 不是答案的樓層，例如規則說明和收尾公告 |
 
-`,`, `，` and `、` are all accepted as column separators. A line with more
-separators than `fields` keeps the surplus in the last column, so a model name
-containing a comma survives. A line that yields no separator at all is treated
-as prose and skipped, which is how chit-chat between gear lines is dropped.
+### 解析規則
 
-Text inside `<strike>` is kept and flagged with `"struck": true` rather than
-discarded, since people strike out gear they have sold and threads sometimes
-strike out superseded rules. What that means is left to the caller.
+`,`、`，`、`、` 都當作欄位分隔符。
 
-`category` is `null` when someone listed gear without writing a heading first.
+一行的分隔符比 `fields` 多時，多出來的留在最後一欄，所以型號裡本身含逗號不
+會被切壞。
 
-## Tests
+完全沒有分隔符的行視為閒聊直接略過 —— 夾在器材清單之間的心得就是這樣被濾掉
+的。
+
+`<strike>` 裡的文字會保留並標上 `"struck": true`，不會丟掉。因為有人用劃掉
+表示賣掉了，也有人用來表示提案作廢。要怎麼解讀由你決定。
+
+沒寫分類標題就直接列器材的人，`category` 會是 `null`，程式不猜。
+
+## 測試
 
 ```
 uv run tests.py
 ```
 
-Checks URL parsing and the parsed fields of a known floor against the cached
-first page, plus config loading, column splitting and category tracking.
+驗證網址解析、已知樓層的欄位內容、設定檔載入、欄位切分和分類追蹤。

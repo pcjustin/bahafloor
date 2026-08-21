@@ -208,5 +208,6 @@
     "Feverfew": [
       "魔鹿"
     ]
-  }
+  },
+  "space_separator": false
 }

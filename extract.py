@@ -118,11 +118,19 @@ def canonical(records, cfg):
     return records
 
 
-def split_fields(text, n):
-    """Split a line into n fields; the last field keeps any extra separators."""
+def split_fields(text, n, spaces=False):
+    """Split a line into n fields; the last field keeps any extra separators.
+
+    Whitespace is a fallback separator only, and only for lines carrying a
+    latin word, so that Chinese prose is not mistaken for a gear entry.
+    """
     parts = re.split(f"[{SEPARATORS}]", text, maxsplit=n - 1)
     if len(parts) < 2:
-        return None
+        if not spaces or not HAS_ALNUM.search(text):
+            return None
+        parts = text.split(maxsplit=1)
+        if len(parts) < 2:
+            return None
     parts = [p.strip(TRIM) for p in parts]
     if not parts[0] or not parts[1]:
         return None
@@ -138,7 +146,7 @@ def records(post, cfg):
             continue
         if not HAS_ALNUM.search(text):
             continue
-        parts = split_fields(text, len(cfg["fields"]))
+        parts = split_fields(text, len(cfg["fields"]), cfg.get("space_separator"))
         if not parts:
             continue
         rec = {"floor": post["floor"], "userid": post["userid"],
@@ -149,16 +157,34 @@ def records(post, cfg):
         yield rec
 
 
+def headings(posts, cfg):
+    """Short lines that were skipped: candidates for a missing category alias."""
+    found = collections.Counter()
+    for post in posts:
+        for text, _ in lines(post["html"]):
+            bare = text.strip(TRIM)
+            if 0 < len(bare) <= 10 and not cfg["_alias"].get(bare) \
+                    and not split_fields(text, len(cfg["fields"]), cfg.get("space_separator")):
+                found[bare] += 1
+    return found
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     if len(argv) < 2:
         sys.exit(__doc__)
+    argv = [a for a in argv if a != "--headings"] if "--headings" in argv else argv
+    only_headings = len(argv) != len(sys.argv)
     cfg = load(argv[1])
     src = open(argv[2], encoding="utf-8") if len(argv) > 2 else sys.stdin
     skip = set(cfg["exclude_floors"])
-    out = [rec for raw in src
-           for post in [json.loads(raw)] if post["floor"] not in skip
-           for rec in records(post, cfg)]
+    posts = [json.loads(raw) for raw in src]
+    posts = [p for p in posts if p["floor"] not in skip]
+    if only_headings:
+        for text, n in headings(posts, cfg).most_common(40):
+            print(f"{n:>4}  {text}")
+        return
+    out = [rec for post in posts for rec in records(post, cfg)]
     for rec in canonical(out, cfg):
         print(json.dumps(rec, ensure_ascii=False))
     counts = collections.Counter(rec["category"] for rec in out)

@@ -69,3 +69,9 @@ assert report.width("耳罩") == 4 and report.width("HD800") == 5
 assert report.pad("耳罩", 6) == "耳罩  "
 assert report.pad("HD800", 3) == "HD800"
 print("report ok")
+
+assert extract.split_fields("Fiio ka13", 2) is None
+assert extract.split_fields("Fiio ka13", 2, spaces=True) == ["Fiio", "ka13"]
+assert extract.split_fields("系統基本滿意 不改了", 2, spaces=True) is None
+assert extract.split_fields("final,VR1000 for ASMR", 2, spaces=True) == ["final", "VR1000 for ASMR"]
+print("space separator ok")

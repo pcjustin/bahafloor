@@ -39,5 +39,6 @@
     "Audio-Technica": [
       "ATH"
     ]
-  }
+  },
+  "space_separator": false
 }

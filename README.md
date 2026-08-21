@@ -139,7 +139,18 @@ $ uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
 3721 records   耳罩 1590  耳塞 1048  前端 1034  null 49
 ```
 
-`null` 太多就代表還有標題寫法沒收進 `categories`。把缺的補進去再跑一次，直
+`null` 太多就代表還有標題寫法沒收進 `categories`。要知道漏了哪些，加
+`--headings`，它會列出被略過的短行：
+
+```
+$ uv run extract.py formats/28366.json posts.jsonl --headings
+   3  無
+   2  耳機
+   1  耳罩式耳機
+   1  大耳
+```
+
+從裡面挑出真的是分類標題的補進 `categories`，其餘忽略。把缺的補進去再跑一次，直
 到 `None` 降到你能接受的程度。上面這串剩下的 49 筆來自兩個根本沒寫分類標題
 的人，補不了，只能留著。
 
@@ -212,6 +223,7 @@ uv run report.py gear.jsonl 60
 | `default_category` | 只普查單一種器材時使用；有 `categories` 時填 `null` |
 | `brand_aliases` | 正式品牌名稱 → 要併進來的其他寫法 |
 | `model_prefixes` | 品牌 → 型號常見前綴，用來還原被省略的前綴 |
+| `space_separator` | 是否允許用空白當分隔符，預設 `false`，見下 |
 | `exclude_floors` | 不是答案的樓層，例如規則說明和收尾公告 |
 
 ### 解析規則
@@ -221,7 +233,14 @@ uv run report.py gear.jsonl 60
 一行的分隔符比 `fields` 多時，多出來的留在最後一欄，所以型號裡本身含逗號不
 會被切壞。
 
-完全沒有分隔符的行視為閒聊直接略過 —— 夾在器材清單之間的心得就是這樣被濾掉
+有些人不寫逗號，直接寫 `Fiio ka13`。把 `space_separator` 設成 `true` 就會在
+找不到逗號時退而用空白切，並且只切含有英數字的行，中文整句不會被誤判。
+
+**這個選項要逐串驗證再開。** 2026 那串開了之後多撿回 70 筆真資料；但 2024
+那串開了會多出 182 筆垃圾，因為那串的心得和器材混在同一行。開之前先比較開關
+前後的筆數，再抽樣看新增的內容。
+
+完全沒有分隔符（或沒開 `space_separator`）的行視為閒聊直接略過 —— 夾在器材清單之間的心得就是這樣被濾掉
 的。
 
 `<strike>` 裡的文字會保留並標上 `"struck": true`，不會丟掉。因為有人用劃掉

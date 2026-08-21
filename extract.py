@@ -161,7 +161,9 @@ def main(argv):
            for rec in records(post, cfg)]
     for rec in canonical(out, cfg):
         print(json.dumps(rec, ensure_ascii=False))
-    print(f"{len(out)} records", file=sys.stderr)
+    counts = collections.Counter(rec["category"] for rec in out)
+    summary = "  ".join(f"{k or 'null'} {v}" for k, v in counts.most_common())
+    print(f"{len(out)} records   {summary}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -132,20 +132,14 @@ uv run parse.py "https://forum.gamer.com.tw/C.php?bsn=60535&snA=28366" > posts.j
 ### 步驟三：對照分類標題
 
 `categories` 是「你要的正規名稱」對應到「大家實際會亂寫的各種寫法」。跑一次
-看分類分布：
+就好，分類分布會印在 stderr：
 
 ```
-uv run extract.py formats/28366.json posts.jsonl 2>/dev/null \
-  | python3 -c "import json,sys,collections; print(collections.Counter(json.loads(l)['category'] for l in sys.stdin))"
+$ uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
+3721 records   耳罩 1590  耳塞 1048  前端 1034  null 49
 ```
 
-輸出會像這樣：
-
-```
-Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
-```
-
-`None` 太多就代表還有標題寫法沒收進 `categories`。把缺的補進去再跑一次，直
+`null` 太多就代表還有標題寫法沒收進 `categories`。把缺的補進去再跑一次，直
 到 `None` 降到你能接受的程度。上面這串剩下的 49 筆來自兩個根本沒寫分類標題
 的人，補不了，只能留著。
 
@@ -168,11 +162,11 @@ Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
 }
 ```
 
-左邊是你要的正式名稱，右邊列出要併進來的寫法。找出漏網之魚的方法是把出現次
-數列出來，人眼掃一遍：
+左邊是你要的正式名稱，右邊列出要併進來的寫法。找出漏網之魚的方法是把品牌榜
+拉長，人眼掃一遍：
 
 ```
-python3 -c "import json,collections; print(collections.Counter(json.loads(l)['brand'] for l in open('gear.jsonl',encoding='utf-8')).most_common(60))"
+uv run report.py gear.jsonl 60
 ```
 
 這一步**不要想自動化**。用字串包含關係去猜會出事 —— `Hifiman` 裡面有

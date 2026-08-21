@@ -83,3 +83,9 @@ assert list(proposals) == ["Sennheiser"]
 assert proposals["Sennheiser"] == [("Senheisser", 1, ["HD600"])]
 assert models["Grado"] == ["SR325"]
 print("brand candidates ok")
+
+recs = [{"brand": "Denon", "model": "AH-D9200"}, {"brand": "Denon", "model": "D9200"},
+        {"brand": "Grado", "model": "SR325x"}]
+found = extract.prefix_candidates(recs)
+assert found == {"Denon": {"ah": ("AH-D9200", "D9200")}}, found
+print("prefix candidates ok")

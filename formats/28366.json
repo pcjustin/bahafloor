@@ -212,16 +212,36 @@
   },
   "model_prefixes": {
     "Audio-Technica": [
-      "ATH"
+      "ATH",
+      "AT"
     ],
     "Sony": [
       "MDR",
       "NW",
+      "NWWM",
       "IER",
       "XBA"
     ],
     "JVC": [
       "HA"
+    ],
+    "Denon": [
+      "AH"
+    ],
+    "Fitear": [
+      "MH"
+    ],
+    "Fostex": [
+      "HP"
+    ],
+    "Grado": [
+      "SR"
+    ],
+    "STAX": [
+      "SR"
+    ],
+    "Violectric": [
+      "DHA"
     ],
     "Feverfew": [
       "魔鹿"

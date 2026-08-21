@@ -191,6 +191,29 @@ def brand_candidates(records, rare=4, common=5, ratio=0.8):
     return {k: sorted(v) for k, v in sorted(proposals.items())}, models
 
 
+def prefix_candidates(records, max_len=4):
+    """Prefixes that some people omit, found by pairing long and short models.
+
+    A model key that is another key's tail, under the same brand, means one
+    of them dropped a prefix such as ATH or MDR.
+    """
+    models = collections.defaultdict(dict)
+    for rec in records:
+        if "model" in rec:
+            models[rec["brand"]].setdefault(fold(rec["model"]), rec["model"])
+    found = collections.defaultdict(dict)
+    for brand, keys in models.items():
+        for short in keys:
+            if len(short) < 4:
+                continue
+            for long in keys:
+                if long != short and long.endswith(short) \
+                        and 1 <= len(long) - len(short) <= max_len:
+                    prefix = long[:len(long) - len(short)]
+                    found[brand].setdefault(prefix, (keys[long], keys[short]))
+    return {b: c for b, c in sorted(found.items())}
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     flags = {a for a in argv if a.startswith("--")}
@@ -218,6 +241,24 @@ def main(argv):
                 f'{json.dumps([b for b, _, _ in v], ensure_ascii=False)}'
                 for c, v in proposals.items()]
         print(",\n".join(rows))
+        print("  }")
+        return
+    if "--prefixes" in flags:
+        found = prefix_candidates(out)
+        known = {b: {fold(p) for p in ps} for b, ps in cfg.get("model_prefixes", {}).items()}
+        rows = {}
+        for brand, prefixes in found.items():
+            new = [p for p in prefixes if p not in known.get(brand, ())]
+            if new:
+                rows[brand] = new
+                print(brand)
+                for p in new:
+                    long, short = prefixes[p]
+                    print(f"    <- {p.upper()}  例如 {long} 對上 {short}")
+        print("\n  \"model_prefixes\": {")
+        print(",\n".join(f'    {json.dumps(b, ensure_ascii=False)}: '
+                         f'{json.dumps([p.upper() for p in ps], ensure_ascii=False)}'
+                         for b, ps in rows.items()))
         print("  }")
         return
     for rec in out:

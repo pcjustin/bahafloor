@@ -103,6 +103,7 @@ uv run extract.py formats/28366.json posts.jsonl > gear.jsonl
 | `extract.py <設定檔> posts.jsonl` | stderr 印出筆數和分類分布，`null` 偏高代表分類還沒收乾淨 | 步驟三 |
 | `extract.py <設定檔> posts.jsonl --headings` | 列出被略過的短行，從中挑出漏掉的分類標題 | 步驟三 |
 | `extract.py <設定檔> posts.jsonl --brands` | 列出拼法相近但尚未合併的品牌，附型號供判斷，並印出可貼上的 JSON | 步驟四 |
+| `extract.py <設定檔> posts.jsonl --prefixes` | 列出可能被省略的型號前綴，附長短型號配對供判斷 | 步驟五 |
 
 ## 新增一串討論串
 
@@ -241,8 +242,27 @@ uv run report.py gear.jsonl 60
 }
 ```
 
-找出需要補哪些前綴的方法，是看同一個品牌下有沒有一長一短、尾巴相同的型號。
-細節和安全機制見下面的〈品牌與型號正規化〉。
+加 `--prefixes` 就會把同品牌下一長一短、尾巴相同的型號配對挑出來：
+
+```
+$ uv run extract.py formats/28366.json posts.jsonl --prefixes
+Denon
+    <- AH  例如 AH-D9200 對上 d9200
+LUXMAN
+    <- DA06  例如 DA06+P750U MKII 對上 P-750u MK2
+Sony
+    <- M  例如 MDR-Z7 對上 DR-Z7
+```
+
+一樣**看配對內容決定**，不要照單全收：
+
+* `AH-D9200` 對上 `d9200` —— 同一支，`AH` 是真前綴，收下。
+* `DA06+P750U MKII` 對上 `P-750u MK2` —— 那個人把兩件器材寫在同一行，不是前
+  綴。
+* `MDR-Z7` 對上 `DR-Z7` —— 少打一個字母的拼字錯誤，不是前綴。
+
+最後一樣會印出可貼上的 JSON，刪掉誤判再貼。細節和安全機制見下面的
+〈品牌與型號正規化〉。
 
 ### 步驟六：排除不是答案的樓
 

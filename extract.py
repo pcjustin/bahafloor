@@ -15,6 +15,7 @@ BLOCK = {"div", "p", "li", "tr", "blockquote", "h1", "h2", "h3", "h4", "pre"}
 SEPARATORS = ",，、"
 TRIM = " \t:：*＊●•·【】[]()（）"
 HAS_ALNUM = re.compile(r"[0-9A-Za-z]")
+NUMBERING = re.compile(r"^\d{1,2}\s*[.、)）]\s*")
 
 
 def lines(html):
@@ -39,7 +40,10 @@ def lines(html):
                     walk(c, sold or c.name in ("strike", "s", "del"))
 
     walk(BeautifulSoup(html, "html.parser"), False)
-    return [(t.replace("\xa0", " ").strip(), s) for t, s in out if t.strip()]
+    # bare newlines inside a text node are line breaks too, not part of a value
+    return [(part.replace("\xa0", " ").strip(), struck)
+            for text, struck in out
+            for part in text.split("\n") if part.strip()]
 
 
 ROMAN = [("mkiii", "mk3"), ("mkii", "mk2"), ("markiii", "mk3"), ("markii", "mk2"),
@@ -119,13 +123,34 @@ def canonical(records, cfg):
     return records
 
 
-def split_fields(text, n, spaces=False):
+def full_brands(posts, cfg):
+    """Brands seen in a line that already fills every field.
+
+    Such a brand is real even when it contains a space, so `split_fields` must
+    not break it apart on a later line that leaves the last field blank.
+    """
+    n = len(cfg["fields"])
+    found = set()
+    for post in posts:
+        for text, _ in lines(post["html"]):
+            parts = re.split(f"[{SEPARATORS}]", NUMBERING.sub("", text), maxsplit=n - 1)
+            if len(parts) >= n and parts[0].strip(TRIM):
+                found.add(fold(parts[0]))
+    return found
+
+
+def split_fields(text, n, spaces=False, known=()):
     """Split a line into n fields; the last field keeps any extra separators.
 
     Whitespace is a fallback separator only, and only for lines carrying a
     latin word, so that Chinese prose is not mistaken for a gear entry.
     """
+    text = NUMBERING.sub("", text)
     parts = re.split(f"[{SEPARATORS}]", text, maxsplit=n - 1)
+    if n > 2 and 2 <= len(parts) < n and " " in parts[0].strip() \
+            and fold(parts[0]) not in known:
+        # "Sennheiser HD600, 動圈, 300歐姆": a space stands in for the first comma
+        parts = parts[0].strip().split(maxsplit=1) + parts[1:]
     if len(parts) < 2:
         if not spaces or not HAS_ALNUM.search(text):
             return None
@@ -138,7 +163,7 @@ def split_fields(text, n, spaces=False):
     return parts + [""] * (n - len(parts))
 
 
-def records(post, cfg):
+def records(post, cfg, known=()):
     category = cfg["default_category"]
     for text, struck in lines(post["html"]):
         canon = cfg["_alias"].get(text.strip(TRIM))
@@ -147,7 +172,7 @@ def records(post, cfg):
             continue
         if not HAS_ALNUM.search(text):
             continue
-        parts = split_fields(text, len(cfg["fields"]), cfg.get("space_separator"))
+        parts = split_fields(text, len(cfg["fields"]), cfg.get("space_separator"), known)
         if not parts:
             continue
         rec = {"floor": post["floor"], "userid": post["userid"],
@@ -229,7 +254,8 @@ def main(argv):
         for text, n in headings(posts, cfg).most_common(40):
             print(f"{n:>4}  {text}")
         return
-    out = canonical([rec for post in posts for rec in records(post, cfg)], cfg)
+    known = full_brands(posts, cfg)
+    out = canonical([rec for post in posts for rec in records(post, cfg, known)], cfg)
     if "--brands" in flags:
         proposals, models = brand_candidates(out)
         for canon, similar in proposals.items():

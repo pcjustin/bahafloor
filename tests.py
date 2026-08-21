@@ -89,3 +89,22 @@ recs = [{"brand": "Denon", "model": "AH-D9200"}, {"brand": "Denon", "model": "D9
 found = extract.prefix_candidates(recs)
 assert found == {"Denon": {"ah": ("AH-D9200", "D9200")}}, found
 print("prefix candidates ok")
+
+assert extract.split_fields("1. Audio-Technica, ATH-M50x", 2) == ["Audio-Technica", "ATH-M50x"]
+assert extract.split_fields("Sennheiser HD600, 動圈, 300歐姆", 4) == \
+    ["Sennheiser", "HD600", "動圈", "300歐姆"]
+assert extract.split_fields("Chord Electronics, Hugo 2", 2) == ["Chord Electronics", "Hugo 2"]
+assert extract.split_fields("64 Audio, U12t", 2) == ["64 Audio", "U12t"]
+print("numbering and shifted fields ok")
+
+assert extract.split_fields("Beyerdynamic DT900 Pro X, 動圈", 4) == \
+    ["Beyerdynamic", "DT900 Pro X", "動圈", ""]
+
+assert extract.lines("<div>a\nb</div><div><strike>c</strike></div>") == \
+    [("a", False), ("b", False), ("c", True)]
+print("bare newlines ok")
+
+assert extract.split_fields("TAGO STUDIO, T3-01, 動圈", 4) == ["TAGO", "STUDIO", "T3-01", "動圈"]
+assert extract.split_fields("TAGO STUDIO, T3-01, 動圈", 4, known={"tagostudio"}) == \
+    ["TAGO STUDIO", "T3-01", "動圈", ""]
+print("known brands are not split ok")

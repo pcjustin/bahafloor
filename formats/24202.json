@@ -11,189 +11,53 @@
   "default_category": "耳罩",
   "exclude_floors": [
     1,
-    2
+    2,
+    289,
+    290,
+    293
   ],
   "brand_aliases": {
-    "Acoustune": [
-      "Accoustune"
-    ],
-    "Astell&Kern": [
-      "AK",
-      "Astelln&Kern"
-    ],
-    "Audio-Technica": [
-      "Audio-Technics",
-      "Audio-technical",
-      "Audio-thechnica",
-      "audiotechica",
-      "鐵三角"
-    ],
-    "Austrian Audio": [
-      "Austria Audio",
-      "Austrian"
-    ],
     "Beyerdynamic": [
-      "Beyerdymanic"
-    ],
-    "Campfire Audio": [
-      "CAMPFIRE"
-    ],
-    "Chord Electronics": [
-      "Chord"
-    ],
-    "DITA": [
-      "DITA Audio"
-    ],
-    "DUNU": [
-      "達音科"
-    ],
-    "Denafrips": [
-      "Denafrip"
-    ],
-    "Denon": [
-      "DENONl"
-    ],
-    "Ferrum Audio": [
-      "Ferrum"
-    ],
-    "Fiio": [
-      "飛傲"
-    ],
-    "Final": [
-      "Fianl"
-    ],
-    "Fitear": [
-      "Fitears"
+      "beyerdybamic"
     ],
     "Grado": [
-      "Gardo"
+      "Gardo",
+      "Grado(品牌"
     ],
-    "HiBy": [
-      "海貝"
-    ],
-    "Holo Audio": [
-      "HOLO"
-    ],
-    "JVC": [
-      "JVC (victor",
-      "Victor"
-    ],
-    "Letshuoer": [
-      "Letshouer",
-      "SHUOER",
-      "shuorer鑠耳",
-      "鑠耳"
-    ],
-    "Luxury & Precision": [
-      "樂彼"
+    "Hifiman": [
+      "Hifiamn"
     ],
     "MOONDROP": [
-      "Moondorp",
       "水月雨"
     ],
     "Meze Audio": [
       "Meze"
     ],
-    "NICEHCK": [
-      "nicehck原道"
-    ],
-    "Noble Audio": [
-      "noble"
-    ],
-    "Philips": [
-      "Philip"
-    ],
-    "RME": [
-      "RME Audio"
-    ],
-    "SIMGOT": [
-      "SIMGOT興戈",
-      "興戈"
-    ],
-    "STAX": [
-      "STAX Audio"
-    ],
-    "See Audio": [
-      "seeaudio Audio"
-    ],
     "Sennheiser": [
-      "Senheisser",
-      "Sennheisser",
-      "Sennhesier",
-      "Sennhiser"
+      "Senheiser"
     ],
-    "Shanling": [
-      "山靈"
-    ],
-    "Soekris": [
-      "Seokris"
+    "Shure": [
+      "Shure(品牌"
     ],
     "TAGO STUDIO": [
-      "TAGO",
-      "Tago audio"
-    ],
-    "TANGZU": [
-      "唐族"
-    ],
-    "TOPPING": [
-      "TOPPING拓品",
-      "拓品"
-    ],
-    "Tanchjim": [
-      "Tanchgim",
-      "天使吉米"
-    ],
-    "Ultimate Ears": [
-      "Ultimate Ear"
-    ],
-    "Verum Audio": [
-      "VERUM"
-    ],
-    "Violectric": [
-      "Violetric"
-    ],
-    "Westone Audio": [
-      "Westone",
-      "Weston"
-    ],
-    "Xenns": [
-      "弦仕",
-      "XENNS弦仕"
-    ],
-    "YAMAHA": [
-      "前端 YAMAHA"
-    ],
-    "iBasso": [
-      "iBasso Audio"
-    ],
-    "iFi Audio": [
-      "ifi"
-    ],
-    "精音工作室": [
-      "精音"
-    ],
-    "谷津": [
-      "dat谷津"
-    ],
-    "音茶樂": [
-      "音茶楽"
+      "TAGO"
     ]
   },
   "model_prefixes": {
     "Audio-Technica": [
       "ATH"
     ],
-    "Sony": [
-      "MDR",
-      "NW",
-      "IER",
-      "XBA"
+    "Denon": [
+      "AH"
     ],
-    "JVC": [
-      "HA"
+    "Grado": [
+      "THE"
     ],
-    "Feverfew": [
-      "魔鹿"
+    "SONY": [
+      "MDR"
+    ],
+    "Shure": [
+      "SRH"
     ]
   },
   "space_separator": false

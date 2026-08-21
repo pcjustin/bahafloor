@@ -146,7 +146,30 @@ Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
 "default_category": "耳罩"
 ```
 
-### 步驟四：排除不是答案的樓
+### 步驟四：整理品牌別名
+
+大小寫、空格、連字號、`mkII` 對 `mk2` 這類差異程式會自動收斂，不用管。需要
+手動處理的是「同一個品牌的不同叫法」，寫進 `brand_aliases`：
+
+```json
+"brand_aliases": {
+  "MOONDROP": ["水月雨"],
+  "Chord Electronics": ["Chord"]
+}
+```
+
+左邊是你要的正式名稱，右邊列出要併進來的寫法。找出漏網之魚的方法是把出現次
+數列出來，人眼掃一遍：
+
+```
+python3 -c "import json,collections; print(collections.Counter(json.loads(l)['brand'] for l in open('gear.jsonl',encoding='utf-8')).most_common(60))"
+```
+
+這一步**不要想自動化**。用字串包含關係去猜會出事 —— `Hifiman` 裡面有
+`ifi`、`Violectric` 裡面有 `TRI`、`Rose technics` 裡面有 `Technics`，全都是
+不同品牌。
+
+### 步驟五：排除不是答案的樓
 
 第一樓（規則說明）一定要排除。另外常見的還有：
 
@@ -168,6 +191,7 @@ Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
 | `fields` | 欄位名稱，依原PO 要求的順序排列 |
 | `categories` | 正規分類名稱 → 大家實際寫的各種標題 |
 | `default_category` | 只普查單一種器材時使用；有 `categories` 時填 `null` |
+| `brand_aliases` | 正式品牌名稱 → 要併進來的其他寫法 |
 | `exclude_floors` | 不是答案的樓層，例如規則說明和收尾公告 |
 
 ### 解析規則
@@ -184,6 +208,21 @@ Counter({'耳罩': 1590, '耳塞': 1048, '前端': 1034, None: 49})
 表示賣掉了，也有人用來表示提案作廢。要怎麼解讀由你決定。
 
 沒寫分類標題就直接列器材的人，`category` 會是 `null`，程式不猜。
+
+### 品牌與型號正規化
+
+品牌和型號會先做機械性收斂：轉小寫、去掉空格與標點、`mkII`／`markII` 一律當
+作 `mk2`。收斂後同一組的多種寫法，取出現次數最多的那個當代表 —— 所以
+`SONY`（151 次）和 `Sony`（155 次）會統一成 `Sony`。
+
+型號的收斂限定在同品牌之內，不會跨品牌誤併。
+
+被改寫過的筆數會保留原始值在 `brand_raw` 和 `model_raw`，沒被改寫的就沒有這
+兩個欄位，方便回頭追。
+
+機械性收斂處理不了的（`水月雨` 和 `MOONDROP`、`Chord` 和 `Chord
+Electronics`）靠設定檔的 `brand_aliases`。以 2026 那串為例，692 個原始品牌字
+串經機械收斂降到 507，再套別名表降到 468。
 
 ## 測試
 

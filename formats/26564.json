@@ -1,11 +1,143 @@
 {
   "url": "https://forum.gamer.com.tw/C.php?bsn=60535&snA=26564",
   "title": "2025 wired headphone survey",
-  "fields": ["brand", "model"],
+  "fields": [
+    "brand",
+    "model"
+  ],
   "categories": {
-    "耳罩": ["耳罩", "耳罩式", "頭戴", "頭戴式"],
-    "耳塞": ["耳塞", "耳塞式", "耳道", "耳道式", "入耳", "入耳式"]
+    "耳罩": [
+      "耳罩",
+      "耳罩式",
+      "頭戴",
+      "頭戴式"
+    ],
+    "耳塞": [
+      "耳塞",
+      "耳塞式",
+      "耳道",
+      "耳道式",
+      "入耳",
+      "入耳式"
+    ]
   },
   "default_category": null,
-  "exclude_floors": [1, 286]
+  "exclude_floors": [
+    1,
+    286
+  ],
+  "brand_aliases": {
+    "Audio-Technica": [
+      "鐵三角",
+      "audiotechica"
+    ],
+    "MOONDROP": [
+      "水月雨"
+    ],
+    "Chord Electronics": [
+      "Chord"
+    ],
+    "TAGO STUDIO": [
+      "TAGO"
+    ],
+    "Meze Audio": [
+      "Meze"
+    ],
+    "iFi Audio": [
+      "ifi"
+    ],
+    "Campfire Audio": [
+      "CAMPFIRE"
+    ],
+    "Denafrips": [
+      "Denafrip"
+    ],
+    "Westone Audio": [
+      "Westone",
+      "Weston"
+    ],
+    "Ultimate Ears": [
+      "Ultimate Ear"
+    ],
+    "Austrian Audio": [
+      "Austrian"
+    ],
+    "Ferrum Audio": [
+      "Ferrum"
+    ],
+    "Holo Audio": [
+      "HOLO"
+    ],
+    "Noble Audio": [
+      "noble"
+    ],
+    "See Audio": [
+      "seeaudio Audio"
+    ],
+    "STAX": [
+      "STAX Audio"
+    ],
+    "iBasso": [
+      "iBasso Audio"
+    ],
+    "DITA": [
+      "DITA Audio"
+    ],
+    "SIMGOT": [
+      "SIMGOT興戈",
+      "興戈"
+    ],
+    "TOPPING": [
+      "TOPPING拓品",
+      "拓品"
+    ],
+    "Denon": [
+      "DENONl"
+    ],
+    "JVC": [
+      "JVC (victor",
+      "Victor"
+    ],
+    "Fiio": [
+      "飛傲"
+    ],
+    "DUNU": [
+      "達音科"
+    ],
+    "Xenns": [
+      "弦仕",
+      "XENNS弦仕"
+    ],
+    "Shanling": [
+      "山靈"
+    ],
+    "HiBy": [
+      "海貝"
+    ],
+    "Luxury & Precision": [
+      "樂彼"
+    ],
+    "SHUOER": [
+      "鑠耳",
+      "shuorer鑠耳"
+    ],
+    "Tanchjim": [
+      "天使吉米"
+    ],
+    "NICEHCK": [
+      "nicehck原道"
+    ],
+    "TANGZU": [
+      "唐族"
+    ],
+    "音茶樂": [
+      "音茶楽"
+    ],
+    "精音工作室": [
+      "精音"
+    ],
+    "谷津": [
+      "dat谷津"
+    ]
+  }
 }

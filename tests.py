@@ -32,3 +32,16 @@ post = {"floor": 9, "userid": "u", "username": "n",
 got = [(r["category"], r["brand"], r["model"]) for r in extract.records(post, cfg)]
 assert got == [("耳罩", "final", "D8000"), ("耳塞", "final", "A8000")], got
 print("extract ok")
+
+assert extract.fold("Audio-Technica") == extract.fold("audio technica") == "audiotechnica"
+assert extract.fold("TH900mkII") == extract.fold("TH900MK2") == "th900mk2"
+assert extract.fold("HD800") != extract.fold("HD800s")
+
+recs = [{"brand": "SONY", "model": "MDR-Z1R"}, {"brand": "Sony", "model": "MDR Z1R"},
+        {"brand": "Sony", "model": "MDR-Z1R"}, {"brand": "水月雨", "model": "Kadenz"}]
+extract.canonical(recs, cfg)
+assert [r["brand"] for r in recs] == ["Sony", "Sony", "Sony", "MOONDROP"]
+assert [r["model"] for r in recs] == ["MDR-Z1R"] * 3 + ["Kadenz"]
+assert recs[0]["brand_raw"] == "SONY" and recs[1]["model_raw"] == "MDR Z1R"
+assert "brand_raw" not in recs[2]
+print("canonical ok")

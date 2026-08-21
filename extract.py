@@ -3,6 +3,7 @@
 
 Usage: extract.py formats/28366.json posts.jsonl > gear.jsonl
 """
+import collections
 import json
 import re
 import sys
@@ -40,12 +41,49 @@ def lines(html):
     return [(t.replace("\xa0", " ").strip(), s) for t, s in out if t.strip()]
 
 
+ROMAN = [("mkiii", "mk3"), ("mkii", "mk2"), ("markiii", "mk3"), ("markii", "mk2"),
+         ("mark3", "mk3"), ("mark2", "mk2")]
+
+
+def fold(text):
+    """Collapse spelling noise so variants of one name share a key."""
+    key = re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", text.lower())
+    for old, new in ROMAN:
+        key = key.replace(old, new)
+    return key
+
+
 def load(path):
     cfg = json.load(open(path, encoding="utf-8"))
     cfg["_alias"] = {a.strip(TRIM): canon
                      for canon, aliases in cfg["categories"].items()
                      for a in aliases}
+    cfg["_brand"] = {fold(a): canon
+                     for canon, aliases in cfg.get("brand_aliases", {}).items()
+                     for a in [canon] + aliases}
     return cfg
+
+
+def canonical(records, cfg):
+    """Pick one display spelling per folded key, preferring the most common."""
+    surface = collections.defaultdict(collections.Counter)
+    for rec in records:
+        surface[("brand", fold(rec["brand"]))][rec["brand"]] += 1
+        if "model" in rec:
+            surface[("model", fold(rec["brand"]), fold(rec["model"]))][rec["model"]] += 1
+    best = {k: c.most_common(1)[0][0] for k, c in surface.items()}
+    for rec in records:
+        raw = rec["brand"]
+        key = fold(raw)
+        rec["brand"] = cfg["_brand"].get(key) or best[("brand", key)]
+        if raw != rec["brand"]:
+            rec["brand_raw"] = raw
+        if "model" in rec:
+            raw = rec["model"]
+            rec["model"] = best[("model", key, fold(raw))]
+            if raw != rec["model"]:
+                rec["model_raw"] = raw
+    return records
 
 
 def split_fields(text, n):
@@ -86,15 +124,12 @@ def main(argv):
     cfg = load(argv[1])
     src = open(argv[2], encoding="utf-8") if len(argv) > 2 else sys.stdin
     skip = set(cfg["exclude_floors"])
-    n = 0
-    for raw in src:
-        post = json.loads(raw)
-        if post["floor"] in skip:
-            continue
-        for rec in records(post, cfg):
-            print(json.dumps(rec, ensure_ascii=False))
-            n += 1
-    print(f"{n} records", file=sys.stderr)
+    out = [rec for raw in src
+           for post in [json.loads(raw)] if post["floor"] not in skip
+           for rec in records(post, cfg)]
+    for rec in canonical(out, cfg):
+        print(json.dumps(rec, ensure_ascii=False))
+    print(f"{len(out)} records", file=sys.stderr)
 
 
 if __name__ == "__main__":

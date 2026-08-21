@@ -1,6 +1,7 @@
 {
   "url": "https://forum.gamer.com.tw/C.php?bsn=60535&snA=24202",
   "title": "2024 wired over-ear headphone survey",
+  "extends": "shared.json",
   "fields": [
     "brand",
     "model",
@@ -16,52 +17,5 @@
     290,
     293
   ],
-  "brand_aliases": {
-    "Beyerdynamic": [
-      "beyerdybamic"
-    ],
-    "Grado": [
-      "Gardo",
-      "Grado(品牌"
-    ],
-    "Hifiman": [
-      "Hifiamn"
-    ],
-    "MOONDROP": [
-      "水月雨"
-    ],
-    "Meze Audio": [
-      "Meze"
-    ],
-    "Sennheiser": [
-      "Senheiser"
-    ],
-    "Shure": [
-      "Shure(品牌"
-    ],
-    "TAGO STUDIO": [
-      "TAGO"
-    ]
-  },
-  "model_prefixes": {
-    "Audio-Technica": [
-      "ATH"
-    ],
-    "Denon": [
-      "AH"
-    ],
-    "Grado": [
-      "THE"
-    ],
-    "SONY": [
-      "MDR"
-    ],
-    "Shure": [
-      "SRH"
-    ],
-    "Philips": [
-      "Fidelio"
-    ]
-  },
   "space_separator": false
 }

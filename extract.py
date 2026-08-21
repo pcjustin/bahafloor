@@ -6,6 +6,7 @@ Usage: extract.py formats/28366.json posts.jsonl > gear.jsonl
 import collections
 import difflib
 import json
+import pathlib
 import re
 import sys
 
@@ -60,6 +61,16 @@ def fold(text):
 
 def load(path):
     cfg = json.load(open(path, encoding="utf-8"))
+    base = cfg.pop("extends", None)
+    if base:
+        # shared vocabulary loses to the thread's own entries, never overwrites
+        shared = json.load(open(pathlib.Path(path).parent / base, encoding="utf-8"))
+        for key in ("brand_aliases", "model_prefixes", "categories"):
+            merged = {k: list(v) for k, v in shared.get(key, {}).items()}
+            for name, values in cfg.get(key, {}).items():
+                merged[name] = sorted(set(merged.get(name, [])) | set(values))
+            if merged:
+                cfg[key] = merged
     cfg["_alias"] = {a.strip(TRIM): canon
                      for canon, aliases in cfg["categories"].items()
                      for a in aliases}

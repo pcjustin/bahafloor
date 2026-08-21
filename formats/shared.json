@@ -1,0 +1,270 @@
+{
+  "note": "Brand vocabulary shared by every thread; per-thread files hold format only.",
+  "brand_aliases": {
+    "Acoustune": [
+      "Accoustune",
+      "accustune"
+    ],
+    "Astell&Kern": [
+      "AK",
+      "Astelln&Kern"
+    ],
+    "Audio-Technica": [
+      "Audio-Technics",
+      "Audio-technical",
+      "Audio-thechnica",
+      "audiotechica",
+      "鐵三角"
+    ],
+    "Austrian Audio": [
+      "Austria Audio",
+      "Austrian"
+    ],
+    "Beyerdynamic": [
+      "Beyerdymanic",
+      "beyerdybamic"
+    ],
+    "Campfire Audio": [
+      "CAMPFIRE"
+    ],
+    "Chord Electronics": [
+      "Chord"
+    ],
+    "DITA": [
+      "DITA Audio"
+    ],
+    "DUNU": [
+      "達音科"
+    ],
+    "Denafrips": [
+      "Denafrip"
+    ],
+    "Denon": [
+      "DENONl"
+    ],
+    "Ferrum Audio": [
+      "Ferrum"
+    ],
+    "Fiio": [
+      "飛傲"
+    ],
+    "Final": [
+      "Fianl"
+    ],
+    "Fitear": [
+      "Fitears"
+    ],
+    "Fostex": [],
+    "Grado": [
+      "Gardo",
+      "Grado(品牌"
+    ],
+    "HiBy": [
+      "海貝"
+    ],
+    "Hifiman": [
+      "Hifiamn"
+    ],
+    "Holo Audio": [
+      "HOLO"
+    ],
+    "JVC": [
+      "JVC (victor",
+      "JVC(Victor",
+      "Victor"
+    ],
+    "Letshuoer": [
+      "Letshouer",
+      "SHUOER",
+      "shuorer鑠耳",
+      "鑠耳"
+    ],
+    "Luxury & Precision": [
+      "樂彼"
+    ],
+    "MOONDROP": [
+      "MoonDrop水月雨",
+      "Moondorp",
+      "水月雨"
+    ],
+    "Meze Audio": [
+      "Meze"
+    ],
+    "Moondrop": [],
+    "NICEHCK": [
+      "nicehck原道"
+    ],
+    "Nicehck": [
+      "Nicehek"
+    ],
+    "Noble Audio": [
+      "noble"
+    ],
+    "Philips": [
+      "Philip",
+      "Phillips",
+      "Phlips"
+    ],
+    "RME": [
+      "RME Audio"
+    ],
+    "SIMGOT": [
+      "SIMGOT興戈",
+      "興戈"
+    ],
+    "STAX": [
+      "STAX Audio"
+    ],
+    "See Audio": [
+      "seeaudio Audio"
+    ],
+    "Sennheiser": [
+      "Senheiser",
+      "Senheisser",
+      "Sennheiser X Drop",
+      "Sennheisser",
+      "Sennhesier",
+      "Sennhiser",
+      "sennhiser",
+      "耳罩:SENNHEISER"
+    ],
+    "Shanling": [
+      "山靈"
+    ],
+    "Shure": [
+      "Shure(品牌"
+    ],
+    "Soekris": [
+      "Seokris"
+    ],
+    "Sony": [],
+    "TAGO STUDIO": [
+      "TAGO",
+      "Tago audio"
+    ],
+    "TANGZU": [
+      "唐族"
+    ],
+    "TOPPING": [
+      "TOPPING拓品",
+      "拓品"
+    ],
+    "Tanchjim": [
+      "Tanchgim",
+      "天使吉米"
+    ],
+    "Thieaudio": [
+      "Theiaudio"
+    ],
+    "Topping": [],
+    "Ultimate Ears": [
+      "Ultimate Ear"
+    ],
+    "Verum Audio": [
+      "VERUM"
+    ],
+    "Violectric": [
+      "Violetric"
+    ],
+    "Westone Audio": [
+      "Weston",
+      "Westone"
+    ],
+    "Xenns": [
+      "XENNS弦仕",
+      "Xenns弦仕",
+      "弦仕"
+    ],
+    "YAMAHA": [
+      "前端 YAMAHA"
+    ],
+    "Yamaha": [],
+    "iBasso": [
+      "iBasso Audio"
+    ],
+    "iFi Audio": [
+      "ifi"
+    ],
+    "qdc": [
+      "qdc × Fitear"
+    ],
+    "精音工作室": [
+      "精音"
+    ],
+    "谷津": [
+      "dat谷津"
+    ],
+    "音茶樂": [
+      "音茶楽"
+    ]
+  },
+  "model_prefixes": {
+    "Astell&Kern": [
+      "A&futura"
+    ],
+    "Audio-Technica": [
+      "AT",
+      "ATH",
+      "ATM"
+    ],
+    "Denon": [
+      "AH"
+    ],
+    "Feverfew": [
+      "魔鹿"
+    ],
+    "Fitear": [
+      "MH"
+    ],
+    "Focal": [
+      "Utopia"
+    ],
+    "Fostex": [
+      "HP"
+    ],
+    "Grado": [
+      "SR",
+      "THE"
+    ],
+    "JVC": [
+      "HA"
+    ],
+    "MOONDROP": [
+      "光"
+    ],
+    "Philips": [
+      "Fidelio"
+    ],
+    "SONY": [
+      "MDR"
+    ],
+    "STAX": [
+      "SR"
+    ],
+    "Shure": [
+      "SRH"
+    ],
+    "Sony": [
+      "IER",
+      "MDR",
+      "NW",
+      "NWWM",
+      "XBA"
+    ],
+    "Tanchjim": [
+      "Tanchjim"
+    ],
+    "Ultimate Ears": [
+      "UE"
+    ],
+    "Violectric": [
+      "DHA"
+    ],
+    "Wiim": [
+      "WiiM"
+    ],
+    "iKKO": [
+      "GEMS"
+    ]
+  }
+}

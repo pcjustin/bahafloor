@@ -1,6 +1,7 @@
 {
   "url": "https://forum.gamer.com.tw/C.php?bsn=60535&snA=26564",
   "title": "2025 wired headphone survey",
+  "extends": "shared.json",
   "fields": [
     "brand",
     "model"
@@ -31,79 +32,5 @@
     1,
     286
   ],
-  "brand_aliases": {
-    "MOONDROP": [
-      "MoonDrop水月雨",
-      "水月雨"
-    ],
-    "Acoustune": [
-      "accustune"
-    ],
-    "Grado": [
-      "Gardo"
-    ],
-    "JVC": [
-      "Victor",
-      "JVC(Victor"
-    ],
-    "Meze Audio": [
-      "Meze"
-    ],
-    "Nicehck": [
-      "Nicehek"
-    ],
-    "Philips": [
-      "Phillips",
-      "Phlips"
-    ],
-    "qdc": [
-      "qdc × Fitear"
-    ],
-    "Sennheiser": [
-      "Sennheiser X Drop",
-      "Sennhesier",
-      "sennhiser",
-      "耳罩:SENNHEISER"
-    ],
-    "Thieaudio": [
-      "Theiaudio"
-    ],
-    "Xenns": [
-      "Xenns弦仕"
-    ]
-  },
-  "model_prefixes": {
-    "Audio-Technica": [
-      "ATH",
-      "ATM"
-    ],
-    "Denon": [
-      "AH"
-    ],
-    "Grado": [
-      "SR"
-    ],
-    "JVC": [
-      "HA"
-    ],
-    "MOONDROP": [
-      "光"
-    ],
-    "Philips": [
-      "Fidelio"
-    ],
-    "STAX": [
-      "SR"
-    ],
-    "Sony": [
-      "MDR"
-    ],
-    "Ultimate Ears": [
-      "UE"
-    ],
-    "iKKO": [
-      "GEMS"
-    ]
-  },
   "space_separator": true
 }

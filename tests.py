@@ -108,3 +108,11 @@ assert extract.split_fields("TAGO STUDIO, T3-01, 動圈", 4) == ["TAGO", "STUDIO
 assert extract.split_fields("TAGO STUDIO, T3-01, 動圈", 4, known={"tagostudio"}) == \
     ["TAGO STUDIO", "T3-01", "動圈", ""]
 print("known brands are not split ok")
+
+cfg = extract.load("formats/24202.json")
+assert "extends" not in cfg
+assert cfg["_brand"]["sony"] == "Sony", cfg["_brand"].get("sony")
+assert "水月雨" in cfg["brand_aliases"]["MOONDROP"]
+assert cfg["categories"] == {}, cfg["categories"]
+assert cfg["fields"] == ["brand", "model", "driver", "impedance"]
+print("shared vocabulary ok")
